@@ -78,6 +78,15 @@
         "permissions": [
             "dns"
         ],
+        "properties": {
+            "dohSettings": {
+                "$ref": "types.Setting",
+                "description": "Configures DNS over HTTPS (DoH). This setting's value is an object of type $(ref:DoHConfig). Setting it requires the \"proxy\" permission and private browsing access.",
+                "permissions": [
+                    "proxy"
+                ]
+            }
+        },
         "types": [
             {
                 "description": "An object encapsulating a DNS Record.",
@@ -119,6 +128,42 @@
                     "type": "string"
                 },
                 "type": "array"
+            },
+            {
+                "description": "An object which describes DNS over HTTPS settings. Properties that are not specified are reset to their default value.",
+                "id": "DoHConfig",
+                "properties": {
+                    "bootstrapAddress": {
+                        "description": "An IPv4 or IPv6 address of the DoH server, used instead of resolving the hostname of <code>url</code> with the native resolver. Only allowed in <code>doh-first</code> and <code>doh-only</code> modes.",
+                        "optional": true,
+                        "type": "string"
+                    },
+                    "excludedDomains": {
+                        "description": "Domains, including their subdomains, that are always resolved with the native resolver.",
+                        "items": {
+                            "type": "string"
+                        },
+                        "optional": true,
+                        "type": "array"
+                    },
+                    "mode": {
+                        "description": "The DNS resolution mode. <code>default</code> lets Thunderbird decide, <code>off</code> disables DoH, <code>doh-first</code> uses DoH and falls back to the native resolver if DoH fails, <code>doh-only</code> only uses DoH.",
+                        "enum": [
+                            "default",
+                            "off",
+                            "doh-first",
+                            "doh-only"
+                        ],
+                        "optional": true,
+                        "type": "string"
+                    },
+                    "url": {
+                        "description": "The https URL of the DoH server. An empty string means the Thunderbird default DoH server. Only allowed in <code>doh-first</code> and <code>doh-only</code> modes.",
+                        "optional": true,
+                        "type": "string"
+                    }
+                },
+                "type": "object"
             }
         ]
     }
