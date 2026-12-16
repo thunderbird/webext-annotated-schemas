@@ -123,6 +123,11 @@
                                 "optional": true,
                                 "type": "string"
                             },
+                            "includeSubdomains": {
+                                "description": "Whether the association now covers the subdomains of the host, or omitted if the association was removed.",
+                                "optional": true,
+                                "type": "boolean"
+                            },
                             "site": {
                                 "description": "The host whose association changed.",
                                 "type": "string"
@@ -503,8 +508,13 @@
                                 "description": "The cookie store ID of the container to associate the site with.",
                                 "type": "string"
                             },
+                            "includeSubdomains": {
+                                "description": "Whether the association also covers every subdomain of the host. When omitted, an existing association keeps its value and a new one covers the host only. An IP address cannot include subdomains.",
+                                "optional": true,
+                                "type": "boolean"
+                            },
                             "site": {
-                                "description": "The host to associate with the container (matched as an exact host).",
+                                "description": "The host to associate with the container.",
                                 "type": "string"
                             }
                         },
@@ -534,7 +544,7 @@
             },
             {
                 "async": "callback",
-                "description": "Retrieves the association of a site, or null if the site is not associated with any container.",
+                "description": "Retrieves the association a site loads with: its own association, else the one of the closest parent domain that includes its subdomains. Resolves to null if the site is not associated with any container. Containers forced by enterprise policies are not taken into account.",
                 "name": "getSiteAssociation",
                 "parameters": [
                     {
@@ -553,7 +563,7 @@
                         "parameters": [
                             {
                                 "$ref": "SiteAssociation",
-                                "description": "The association of the site, null if the site is not associated with any container.",
+                                "description": "The association the site loads with, null if the site is not associated with any container. Its <code>site</code> is the host of the matching association, which may be a parent domain of the requested one.",
                                 "name": "association",
                                 "optional": true
                             }
@@ -574,6 +584,11 @@
                         "properties": {
                             "cookieStoreId": {
                                 "description": "If provided, only associations for this container are returned.",
+                                "optional": true,
+                                "type": "string"
+                            },
+                            "site": {
+                                "description": "If provided, only the association of this exact host is returned. Associations of its parent domains are not returned, even when they include subdomains.",
                                 "optional": true,
                                 "type": "string"
                             }
@@ -679,6 +694,10 @@
                     "cookieStoreId": {
                         "description": "The cookie store ID of the contextual identity the host is associated with.",
                         "type": "string"
+                    },
+                    "includeSubdomains": {
+                        "description": "Whether the association also covers every subdomain of the host.",
+                        "type": "boolean"
                     },
                     "site": {
                         "description": "The associated host, normalized to lower case and encoded as ASCII.",
