@@ -43,6 +43,17 @@
             }
         ],
         "description": "The sessions API allows to add tab related session data to Thunderbird's tabs, which will be restored on app restart.",
+        "examples": [
+            {
+                "text": "Marks the tabs opened by the extension and finds them again later. The id of a tab changes after a restart of Thunderbird, but the values stored with the tab are restored."
+            },
+            {
+                "code": "includes/sessions/example.js"
+            },
+            {
+                "hint": "Only strings can be stored. Use <code>JSON.stringify()</code> and <code>JSON.parse()</code> for structured data."
+            }
+        ],
         "functions": [
             {
                 "annotations": [

@@ -186,6 +186,14 @@
                 "type": "function"
             }
         ],
+        "examples": [
+            {
+                "text": "Enables the button only for displayed messages with attachments and shows the number of attachments in the badge."
+            },
+            {
+                "code": "includes/messageDisplayAction/example.js"
+            }
+        ],
         "functions": [
             {
                 "annotations": [
@@ -196,7 +204,7 @@
                         "version_added": "71"
                     }
                 ],
-                "async": "callback",
+                "async": true,
                 "description": "Sets the title of the messageDisplayAction button. Is used as tooltip and as the label.",
                 "name": "setTitle",
                 "parameters": [
@@ -259,17 +267,6 @@
                             }
                         },
                         "type": "object"
-                    },
-                    {
-                        "annotations": [
-                            {
-                                "version_added": "71"
-                            }
-                        ],
-                        "name": "callback",
-                        "optional": true,
-                        "parameters": [],
-                        "type": "function"
                     }
                 ],
                 "type": "function"
@@ -354,7 +351,7 @@
                         "version_added": "85"
                     }
                 ],
-                "async": "callback",
+                "async": true,
                 "description": "Sets the label of the messageDisplayAction button. Can be used to set different values for the tooltip (defined by the title) and the label. Additionally, the label can be set to an empty string, not showing any label at all.",
                 "name": "setLabel",
                 "parameters": [
@@ -417,17 +414,6 @@
                             }
                         },
                         "type": "object"
-                    },
-                    {
-                        "annotations": [
-                            {
-                                "version_added": "85"
-                            }
-                        ],
-                        "name": "callback",
-                        "optional": true,
-                        "parameters": [],
-                        "type": "function"
                     }
                 ],
                 "type": "function"
@@ -529,7 +515,7 @@
                         "version_added": "71"
                     }
                 ],
-                "async": "callback",
+                "async": true,
                 "description": "Sets the icon for the messageDisplayAction button. Either the <var>path</var> or the <var>imageData</var> property must be specified.",
                 "name": "setIcon",
                 "parameters": [
@@ -603,17 +589,6 @@
                             }
                         },
                         "type": "object"
-                    },
-                    {
-                        "annotations": [
-                            {
-                                "version_added": "71"
-                            }
-                        ],
-                        "name": "callback",
-                        "optional": true,
-                        "parameters": [],
-                        "type": "function"
                     }
                 ],
                 "type": "function"
@@ -627,7 +602,7 @@
                         "version_added": "71"
                     }
                 ],
-                "async": "callback",
+                "async": true,
                 "description": "Sets the html document to be opened as a popup when the user clicks on the messageDisplayAction button.",
                 "name": "setPopup",
                 "parameters": [
@@ -690,17 +665,6 @@
                             }
                         },
                         "type": "object"
-                    },
-                    {
-                        "annotations": [
-                            {
-                                "version_added": "71"
-                            }
-                        ],
-                        "name": "callback",
-                        "optional": true,
-                        "parameters": [],
-                        "type": "function"
                     }
                 ],
                 "type": "function"
@@ -785,7 +749,7 @@
                         "version_added": "71"
                     }
                 ],
-                "async": "callback",
+                "async": true,
                 "description": "Sets the badge text for the messageDisplayAction button. The badge is displayed on top of the icon.",
                 "name": "setBadgeText",
                 "parameters": [
@@ -848,17 +812,6 @@
                             }
                         },
                         "type": "object"
-                    },
-                    {
-                        "annotations": [
-                            {
-                                "version_added": "71"
-                            }
-                        ],
-                        "name": "callback",
-                        "optional": true,
-                        "parameters": [],
-                        "type": "function"
                     }
                 ],
                 "type": "function"
@@ -1098,7 +1051,7 @@
                         "version_added": "71"
                     }
                 ],
-                "async": "callback",
+                "async": true,
                 "description": "Sets the background color for the badge.",
                 "name": "setBadgeBackgroundColor",
                 "parameters": [
@@ -1169,17 +1122,6 @@
                             }
                         },
                         "type": "object"
-                    },
-                    {
-                        "annotations": [
-                            {
-                                "version_added": "71"
-                            }
-                        ],
-                        "name": "callback",
-                        "optional": true,
-                        "parameters": [],
-                        "type": "function"
                     }
                 ],
                 "type": "function"
@@ -1264,7 +1206,7 @@
                         "version_added": "71"
                     }
                 ],
-                "async": "callback",
+                "async": true,
                 "description": "Enables the messageDisplayAction button for a specific tab (if a <var>tabId</var> is provided), or for all tabs which do not have a custom enable state. Once the enable state of a tab has been updated individually, all further changes to its state have to be done individually as well. By default, a messageDisplayAction button is enabled.",
                 "name": "enable",
                 "parameters": [
@@ -1279,17 +1221,6 @@
                         "name": "tabId",
                         "optional": true,
                         "type": "integer"
-                    },
-                    {
-                        "annotations": [
-                            {
-                                "version_added": "71"
-                            }
-                        ],
-                        "name": "callback",
-                        "optional": true,
-                        "parameters": [],
-                        "type": "function"
                     }
                 ],
                 "type": "function"
@@ -1303,7 +1234,7 @@
                         "version_added": "71"
                     }
                 ],
-                "async": "callback",
+                "async": true,
                 "description": "Disables the messageDisplayAction button for a specific tab (if a <var>tabId</var> is provided), or for all tabs which do not have a custom enable state. Once the enable state of a tab has been updated individually, all further changes to its state have to be done individually as well.",
                 "name": "disable",
                 "parameters": [
@@ -1318,17 +1249,6 @@
                         "name": "tabId",
                         "optional": true,
                         "type": "integer"
-                    },
-                    {
-                        "annotations": [
-                            {
-                                "version_added": "71"
-                            }
-                        ],
-                        "name": "callback",
-                        "optional": true,
-                        "parameters": [],
-                        "type": "function"
                     }
                 ],
                 "type": "function"

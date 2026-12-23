@@ -330,6 +330,14 @@
                 "type": "function"
             }
         ],
+        "examples": [
+            {
+                "text": "Shows the number of unread messages as a badge, disables the button while nothing is unread and opens the first inbox with unread messages on a click."
+            },
+            {
+                "code": "includes/action/example.js"
+            }
+        ],
         "functions": [
             {
                 "annotations": [
@@ -340,7 +348,7 @@
                         "version_added": "105"
                     }
                 ],
-                "async": "callback",
+                "async": true,
                 "description": "Sets the title of the action button. Is used as tooltip and as the label.",
                 "name": "setTitle",
                 "parameters": [
@@ -403,17 +411,6 @@
                             }
                         },
                         "type": "object"
-                    },
-                    {
-                        "annotations": [
-                            {
-                                "version_added": "105"
-                            }
-                        ],
-                        "name": "callback",
-                        "optional": true,
-                        "parameters": [],
-                        "type": "function"
                     }
                 ],
                 "type": "function"
@@ -498,7 +495,7 @@
                         "version_added": "105"
                     }
                 ],
-                "async": "callback",
+                "async": true,
                 "description": "Sets the label of the action button. Can be used to set different values for the tooltip (defined by the title) and the label. Additionally, the label can be set to an empty string, not showing any label at all.",
                 "name": "setLabel",
                 "parameters": [
@@ -561,17 +558,6 @@
                             }
                         },
                         "type": "object"
-                    },
-                    {
-                        "annotations": [
-                            {
-                                "version_added": "105"
-                            }
-                        ],
-                        "name": "callback",
-                        "optional": true,
-                        "parameters": [],
-                        "type": "function"
                     }
                 ],
                 "type": "function"
@@ -673,7 +659,7 @@
                         "version_added": "105"
                     }
                 ],
-                "async": "callback",
+                "async": true,
                 "description": "Sets the icon for the action button. Either the <var>path</var> or the <var>imageData</var> property must be specified.",
                 "name": "setIcon",
                 "parameters": [
@@ -747,17 +733,6 @@
                             }
                         },
                         "type": "object"
-                    },
-                    {
-                        "annotations": [
-                            {
-                                "version_added": "105"
-                            }
-                        ],
-                        "name": "callback",
-                        "optional": true,
-                        "parameters": [],
-                        "type": "function"
                     }
                 ],
                 "type": "function"
@@ -771,7 +746,7 @@
                         "version_added": "105"
                     }
                 ],
-                "async": "callback",
+                "async": true,
                 "description": "Sets the html document to be opened as a popup when the user clicks on the action button.",
                 "name": "setPopup",
                 "parameters": [
@@ -834,17 +809,6 @@
                             }
                         },
                         "type": "object"
-                    },
-                    {
-                        "annotations": [
-                            {
-                                "version_added": "105"
-                            }
-                        ],
-                        "name": "callback",
-                        "optional": true,
-                        "parameters": [],
-                        "type": "function"
                     }
                 ],
                 "type": "function"
@@ -929,7 +893,7 @@
                         "version_added": "105"
                     }
                 ],
-                "async": "callback",
+                "async": true,
                 "description": "Sets the badge text for the action button. The badge is displayed on top of the icon.",
                 "name": "setBadgeText",
                 "parameters": [
@@ -992,17 +956,6 @@
                             }
                         },
                         "type": "object"
-                    },
-                    {
-                        "annotations": [
-                            {
-                                "version_added": "105"
-                            }
-                        ],
-                        "name": "callback",
-                        "optional": true,
-                        "parameters": [],
-                        "type": "function"
                     }
                 ],
                 "type": "function"
@@ -1242,7 +1195,7 @@
                         "version_added": "105"
                     }
                 ],
-                "async": "callback",
+                "async": true,
                 "description": "Sets the background color for the badge.",
                 "name": "setBadgeBackgroundColor",
                 "parameters": [
@@ -1313,17 +1266,6 @@
                             }
                         },
                         "type": "object"
-                    },
-                    {
-                        "annotations": [
-                            {
-                                "version_added": "105"
-                            }
-                        ],
-                        "name": "callback",
-                        "optional": true,
-                        "parameters": [],
-                        "type": "function"
                     }
                 ],
                 "type": "function"
@@ -1408,7 +1350,7 @@
                         "version_added": "105"
                     }
                 ],
-                "async": "callback",
+                "async": true,
                 "description": "Enables the action button for a specific tab (if a <var>tabId</var> is provided), or for all tabs which do not have a custom enable state. Once the enable state of a tab has been updated individually, all further changes to its state have to be done individually as well. By default, an action button is enabled.",
                 "name": "enable",
                 "parameters": [
@@ -1423,17 +1365,6 @@
                         "name": "tabId",
                         "optional": true,
                         "type": "integer"
-                    },
-                    {
-                        "annotations": [
-                            {
-                                "version_added": "105"
-                            }
-                        ],
-                        "name": "callback",
-                        "optional": true,
-                        "parameters": [],
-                        "type": "function"
                     }
                 ],
                 "type": "function"
@@ -1447,7 +1378,7 @@
                         "version_added": "105"
                     }
                 ],
-                "async": "callback",
+                "async": true,
                 "description": "Disables the action button for a specific tab (if a <var>tabId</var> is provided), or for all tabs which do not have a custom enable state. Once the enable state of a tab has been updated individually, all further changes to its state have to be done individually as well.",
                 "name": "disable",
                 "parameters": [
@@ -1462,17 +1393,6 @@
                         "name": "tabId",
                         "optional": true,
                         "type": "integer"
-                    },
-                    {
-                        "annotations": [
-                            {
-                                "version_added": "105"
-                            }
-                        ],
-                        "name": "callback",
-                        "optional": true,
-                        "parameters": [],
-                        "type": "function"
                     }
                 ],
                 "type": "function"

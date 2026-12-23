@@ -457,6 +457,17 @@
                 "type": "function"
             }
         ],
+        "examples": [
+            {
+                "text": "Opens a web page in a new tab, or activates its tab if the page is already open."
+            },
+            {
+                "code": "includes/tabs/example.js"
+            },
+            {
+                "note": "The <permission>tabs</permission> permission is required to find tabs by their URL."
+            }
+        ],
         "functions": [
             {
                 "annotations": [
@@ -553,6 +564,14 @@
                     }
                 ],
                 "description": "Connects to the content script(s) in the specified tab. The <a href='https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/runtime/onConnect'>runtime.onConnect</a> event is fired in each content script running in the specified tab for the current extension. For more details, see <a href='https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/Content_scripts'>Content Script Messaging</a>.",
+                "examples": [
+                    {
+                        "text": "Opens a long-lived connection to the top frame of a tab which reports how far the page has been scrolled. The content script only handles connections with the expected name, and the connection ends when the page is closed or navigated away."
+                    },
+                    {
+                        "code": "includes/tabs/connect.js"
+                    }
+                ],
                 "name": "connect",
                 "parameters": [
                     {
@@ -626,6 +645,14 @@
                 ],
                 "async": "responseCallback",
                 "description": "Sends a single message to the content script(s) in the specified tab, with an optional callback to run when a response is sent back. The <a href='https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/runtime/onMessage'>runtime.onMessage</a> event is fired in each content script running in the specified tab for the current extension.",
+                "examples": [
+                    {
+                        "text": "Asks only the top frame of a tab for the selected text. The returned promise is rejected, if no content script is listening in the tab, for example in tabs which have not loaded a web page. A content script can respond asynchronously by returning a promise."
+                    },
+                    {
+                        "code": "includes/tabs/sendMessage.js"
+                    }
+                ],
                 "name": "sendMessage",
                 "parameters": [
                     {
@@ -1360,7 +1387,7 @@
                         "version_added": "62"
                     }
                 ],
-                "async": "callback",
+                "async": true,
                 "description": "Reload a tab. Only applicable for tabs which display a content page.",
                 "name": "reload",
                 "parameters": [
@@ -1397,17 +1424,6 @@
                             }
                         },
                         "type": "object"
-                    },
-                    {
-                        "annotations": [
-                            {
-                                "version_added": "62"
-                            }
-                        ],
-                        "name": "callback",
-                        "optional": true,
-                        "parameters": [],
-                        "type": "function"
                     }
                 ],
                 "type": "function"
@@ -1421,7 +1437,7 @@
                         "version_added": "62"
                     }
                 ],
-                "async": "callback",
+                "async": true,
                 "description": "Closes one or more tabs.",
                 "name": "remove",
                 "parameters": [
@@ -1456,17 +1472,6 @@
                         ],
                         "description": "The tab or list of tabs to close.",
                         "name": "tabIds"
-                    },
-                    {
-                        "annotations": [
-                            {
-                                "version_added": "62"
-                            }
-                        ],
-                        "name": "callback",
-                        "optional": true,
-                        "parameters": [],
-                        "type": "function"
                     }
                 ],
                 "type": "function"

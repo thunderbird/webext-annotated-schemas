@@ -284,20 +284,6 @@
                                     }
                                 ],
                                 "type": "string"
-                            },
-                            "urlClassification": {
-                                "$ref": "UrlClassification",
-                                "annotations": [
-                                    {
-                                        "bcd": true,
-                                        "note": "Classification flags <code>emailtracking</code> and <code>emailtracking_content</code> added in Thunderbird 104."
-                                    },
-                                    {
-                                        "version_added": "74"
-                                    }
-                                ],
-                                "description": "Tracking classification if the request has been classified.",
-                                "optional": true
                             }
                         },
                         "type": "object"
@@ -499,20 +485,6 @@
                                     }
                                 ],
                                 "type": "string"
-                            },
-                            "urlClassification": {
-                                "$ref": "UrlClassification",
-                                "annotations": [
-                                    {
-                                        "bcd": true,
-                                        "note": "Classification flags <code>emailtracking</code> and <code>emailtracking_content</code> added in Thunderbird 104."
-                                    },
-                                    {
-                                        "version_added": "74"
-                                    }
-                                ],
-                                "description": "Tracking classification if the request has been classified.",
-                                "optional": true
                             }
                         },
                         "type": "object"
@@ -710,20 +682,6 @@
                                     }
                                 ],
                                 "type": "string"
-                            },
-                            "urlClassification": {
-                                "$ref": "UrlClassification",
-                                "annotations": [
-                                    {
-                                        "bcd": true,
-                                        "note": "Classification flags <code>emailtracking</code> and <code>emailtracking_content</code> added in Thunderbird 104."
-                                    },
-                                    {
-                                        "version_added": "74"
-                                    }
-                                ],
-                                "description": "Tracking classification if the request has been classified.",
-                                "optional": true
                             }
                         },
                         "type": "object"
@@ -942,20 +900,6 @@
                                     }
                                 ],
                                 "type": "string"
-                            },
-                            "urlClassification": {
-                                "$ref": "UrlClassification",
-                                "annotations": [
-                                    {
-                                        "bcd": true,
-                                        "note": "Classification flags <code>emailtracking</code> and <code>emailtracking_content</code> added in Thunderbird 104."
-                                    },
-                                    {
-                                        "version_added": "74"
-                                    }
-                                ],
-                                "description": "Tracking classification if the request has been classified.",
-                                "optional": true
                             }
                         },
                         "type": "object"
@@ -1225,20 +1169,6 @@
                                     }
                                 ],
                                 "type": "string"
-                            },
-                            "urlClassification": {
-                                "$ref": "UrlClassification",
-                                "annotations": [
-                                    {
-                                        "bcd": true,
-                                        "note": "Classification flags <code>emailtracking</code> and <code>emailtracking_content</code> added in Thunderbird 104."
-                                    },
-                                    {
-                                        "version_added": "74"
-                                    }
-                                ],
-                                "description": "Tracking classification if the request has been classified.",
-                                "optional": true
                             }
                         },
                         "type": "object"
@@ -1484,20 +1414,6 @@
                                     }
                                 ],
                                 "type": "string"
-                            },
-                            "urlClassification": {
-                                "$ref": "UrlClassification",
-                                "annotations": [
-                                    {
-                                        "bcd": true,
-                                        "note": "Classification flags <code>emailtracking</code> and <code>emailtracking_content</code> added in Thunderbird 104."
-                                    },
-                                    {
-                                        "version_added": "74"
-                                    }
-                                ],
-                                "description": "Tracking classification if the request has been classified.",
-                                "optional": true
                             }
                         },
                         "type": "object"
@@ -1736,20 +1652,6 @@
                                     }
                                 ],
                                 "type": "string"
-                            },
-                            "urlClassification": {
-                                "$ref": "UrlClassification",
-                                "annotations": [
-                                    {
-                                        "bcd": true,
-                                        "note": "Classification flags <code>emailtracking</code> and <code>emailtracking_content</code> added in Thunderbird 104."
-                                    },
-                                    {
-                                        "version_added": "74"
-                                    }
-                                ],
-                                "description": "Tracking classification if the request has been classified.",
-                                "optional": true
                             }
                         },
                         "type": "object"
@@ -1987,19 +1889,6 @@
                                     }
                                 ],
                                 "type": "string"
-                            },
-                            "urlClassification": {
-                                "$ref": "UrlClassification",
-                                "annotations": [
-                                    {
-                                        "bcd": true,
-                                        "note": "Classification flags <code>emailtracking</code> and <code>emailtracking_content</code> added in Thunderbird 104."
-                                    },
-                                    {
-                                        "version_added": "74"
-                                    }
-                                ],
-                                "description": "Tracking classification if the request has been classified."
                             }
                         },
                         "type": "object"
@@ -2201,20 +2090,6 @@
                                     }
                                 ],
                                 "type": "string"
-                            },
-                            "urlClassification": {
-                                "$ref": "UrlClassification",
-                                "annotations": [
-                                    {
-                                        "bcd": true,
-                                        "note": "Classification flags <code>emailtracking</code> and <code>emailtracking_content</code> added in Thunderbird 104."
-                                    },
-                                    {
-                                        "version_added": "74"
-                                    }
-                                ],
-                                "description": "Tracking classification if the request has been classified.",
-                                "optional": true
                             }
                         },
                         "type": "object"
@@ -2346,6 +2221,11 @@
                 ],
                 "description": "The maximum number of times that <code>handlerBehaviorChanged</code> can be called per 10 minute sustained interval. <code>handlerBehaviorChanged</code> is an expensive function call that shouldn't be called often.",
                 "value": 20
+            },
+            "UrlClassificationFlags": {
+                "description": "Tracking flags that match our internal tracking classification. Only defined when the extensions.webRequest.urlClassification.enabled pref is set.",
+                "optional": true,
+                "type": "object"
             }
         },
         "types": [
@@ -3100,51 +2980,6 @@
                         "description": "A string with the file's path and name.",
                         "optional": true,
                         "type": "string"
-                    }
-                },
-                "type": "object"
-            },
-            {
-                "description": "Tracking flags that match our internal tracking classification",
-                "enum": [
-                    "fingerprinting",
-                    "fingerprinting_content",
-                    "cryptomining",
-                    "cryptomining_content",
-                    "emailtracking",
-                    "emailtracking_content",
-                    "tracking",
-                    "tracking_ad",
-                    "tracking_analytics",
-                    "tracking_social",
-                    "tracking_content",
-                    "any_basic_tracking",
-                    "any_strict_tracking",
-                    "any_social_tracking",
-                    "consentmanager",
-                    "antifraud"
-                ],
-                "id": "UrlClassificationFlags",
-                "type": "string"
-            },
-            {
-                "description": "If the request has been classified this is an array of $(ref:UrlClassificationFlags).",
-                "id": "UrlClassificationParty",
-                "items": {
-                    "$ref": "UrlClassificationFlags"
-                },
-                "type": "array"
-            },
-            {
-                "id": "UrlClassification",
-                "properties": {
-                    "firstParty": {
-                        "$ref": "UrlClassificationParty",
-                        "description": "Classification flags if the request has been classified and it is first party."
-                    },
-                    "thirdParty": {
-                        "$ref": "UrlClassificationParty",
-                        "description": "Classification flags if the request has been classified and it or its window hierarchy is third party."
                     }
                 },
                 "type": "object"

@@ -119,6 +119,17 @@
                 "type": "function"
             }
         ],
+        "examples": [
+            {
+                "text": "Creates an address book with contacts for a list of people and opens the address book user interface."
+            },
+            {
+                "code": "includes/addressBooks/example.js"
+            },
+            {
+                "note": "Using the <code>ical.js</code> library is best practice for working with vCards. The library has to be bundled with the add-on, and the background script has to be declared as a module to import it."
+            }
+        ],
         "functions": [
             {
                 "annotations": [
@@ -464,6 +475,20 @@
             {
                 "annotations": [
                     {
+                        "api_documentation_url": "https://webextension-api.thunderbird.net/en/daily-mv3/addressBooks.html#vcardstring"
+                    },
+                    {
+                        "version_added": "164"
+                    }
+                ],
+                "description": "A vCard in its text format (<code>BEGIN:VCARD</code> to <code>END:VCARD</code>). Further information can be found in $(doc:guides/vcard).",
+                "id": "VCardString",
+                "pattern": "(?i)^\\s*BEGIN:VCARD\\s(?:[\\s\\S]*\\s)?END:VCARD\\s*$",
+                "type": "string"
+            },
+            {
+                "annotations": [
+                    {
                         "api_documentation_url": "https://webextension-api.thunderbird.net/en/daily-mv3/addressBooks.html#addressbooknode"
                     },
                     {
@@ -593,19 +618,32 @@
                     },
                     {
                         "code": [
+                            "/**",
+                            " * @manifest_version 3",
+                            " */",
+                            "// ical.min.js is the ical.js library (https://www.npmjs.com/package/ical.js), which",
+                            "// parses and creates vCards. It is not part of Thunderbird and has to be bundled",
+                            "// with the add-on.",
+                            "import ICAL from \"./ical.min.js\";",
+                            "",
+                            "// Registering the listener adds a read-only address book, which answers the",
+                            "// search requests of the user.",
                             "messenger.addressBooks.provider.onSearchRequest.addListener(",
                             "  async (node, searchString, query) => {",
                             "    const response = await fetch(",
-                            "      \"https://people.acme.com/?query=\" + searchString",
+                            "      \"https://people.acme.com/?query=\" + encodeURIComponent(searchString ?? \"\")",
                             "    );",
                             "    const json = await response.json();",
                             "    return {",
                             "      isCompleteResult: true,",
-                            "      // Return an array of ContactProperties as results.",
-                            "      results: json.map(contact => ({",
-                            "        DisplayName: contact.name,",
-                            "        PrimaryEmail: contact.email,",
-                            "      })),",
+                            "      // Return an array of vCards as results.",
+                            "      results: json.map(contact => {",
+                            "        const vCard = new ICAL.Component(\"vcard\");",
+                            "        vCard.addPropertyWithValue(\"version\", \"4.0\");",
+                            "        vCard.addPropertyWithValue(\"fn\", contact.name);",
+                            "        vCard.addPropertyWithValue(\"email\", contact.email);",
+                            "        return vCard.toString();",
+                            "      }),",
                             "    };",
                             "  },",
                             "  {",
@@ -616,6 +654,9 @@
                             ""
                         ],
                         "type": "JavaScript"
+                    },
+                    {
+                        "note": "Using the <code>ical.js</code> library is best practice for working with vCards. The library has to be bundled with the add-on, and the background script has to be declared as a module to import it."
                     },
                     {
                         "api_documentation_url": "https://webextension-api.thunderbird.net/en/daily-mv3/addressBooks.provider.html#onsearchrequest-node-searchstring-query"
@@ -672,7 +713,7 @@
                 "name": "onSearchRequest",
                 "parameters": [
                     {
-                        "$ref": "AddressBookNode",
+                        "$ref": "addressBooks.AddressBookNode",
                         "annotations": [
                             {
                                 "version_added": "91"
@@ -723,7 +764,7 @@
                                 }
                             ],
                             "items": {
-                                "$ref": "ContactProperties"
+                                "$ref": "addressBooks.VCardString"
                             },
                             "type": "array"
                         }
@@ -783,7 +824,7 @@
                 "name": "onManyCreated",
                 "parameters": [
                     {
-                        "$ref": "AddressBookNode",
+                        "$ref": "addressBooks.AddressBookNode",
                         "annotations": [
                             {
                                 "version_added": "149"
@@ -816,13 +857,13 @@
                         "name": "node"
                     },
                     {
+                        "$ref": "addressBooks.VCardString",
                         "annotations": [
                             {
                                 "version_added": "127"
                             }
                         ],
-                        "name": "oldVCard",
-                        "type": "string"
+                        "name": "oldVCard"
                     }
                 ],
                 "type": "function"
@@ -859,6 +900,17 @@
                     }
                 ],
                 "type": "function"
+            }
+        ],
+        "examples": [
+            {
+                "text": "Adds a note to the vCard of all writable contacts matching a search string."
+            },
+            {
+                "code": "includes/contacts/example.js"
+            },
+            {
+                "note": "Using the <code>ical.js</code> library is best practice for working with vCards. The library has to be bundled with the add-on, and the background script has to be declared as a module to import it."
             }
         ],
         "functions": [
@@ -1078,6 +1130,14 @@
                 ],
                 "async": true,
                 "description": "Sets the photo associated with this contact.",
+                "examples": [
+                    {
+                        "text": "Downloads an image and sets it as the photo of a contact. The method requires a <code>File</code> object, a <code>Blob</code> is not accepted. The extension needs host permissions for the URL."
+                    },
+                    {
+                        "code": "includes/contacts/setPhoto.js"
+                    }
+                ],
                 "name": "setPhoto",
                 "parameters": [
                     {
@@ -1126,14 +1186,14 @@
                         "type": "string"
                     },
                     {
+                        "$ref": "addressBooks.VCardString",
                         "annotations": [
                             {
                                 "version_added": "127"
                             }
                         ],
                         "description": "The vCard for the new contact. If it includes an (optional) id and an existing contact has this id already, an exception is thrown.",
-                        "name": "vCard",
-                        "type": "string"
+                        "name": "vCard"
                     },
                     {
                         "annotations": [
@@ -1182,14 +1242,14 @@
                         "type": "string"
                     },
                     {
+                        "$ref": "addressBooks.VCardString",
                         "annotations": [
                             {
                                 "version_added": "127"
                             }
                         ],
                         "description": "The updated vCard for the contact.",
-                        "name": "vCard",
-                        "type": "string"
+                        "name": "vCard"
                     }
                 ],
                 "type": "function"
@@ -1365,12 +1425,12 @@
                         "description": "Always set to <var>contact</var>."
                     },
                     "vCard": {
+                        "$ref": "addressBooks.VCardString",
                         "annotations": [
                             {
                                 "version_added": "128"
                             }
-                        ],
-                        "type": "string"
+                        ]
                     }
                 },
                 "type": "object"
@@ -1627,6 +1687,17 @@
                     }
                 ],
                 "type": "function"
+            }
+        ],
+        "examples": [
+            {
+                "text": "Creates a mailing list and adds all contacts of an address book, which have an email address at a given domain."
+            },
+            {
+                "code": "includes/mailingLists/example.js"
+            },
+            {
+                "note": "Using the <code>ical.js</code> library is best practice for working with vCards. The library has to be bundled with the add-on, and the background script has to be declared as a module to import it."
             }
         ],
         "functions": [

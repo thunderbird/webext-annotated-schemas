@@ -212,6 +212,14 @@
                 "type": "function"
             }
         ],
+        "examples": [
+            {
+                "text": "Marks compose windows which cannot be sent yet with a badge and a popup, depending on the compose state of each window. The badge shows an exclamation mark and the popup can tell the user why the message cannot be sent. Both are set per tab, so other compose windows are not affected."
+            },
+            {
+                "code": "includes/composeAction/example.js"
+            }
+        ],
         "functions": [
             {
                 "annotations": [
@@ -222,7 +230,7 @@
                         "version_added": "64"
                     }
                 ],
-                "async": "callback",
+                "async": true,
                 "description": "Sets the title of the composeAction button. Is used as tooltip and as the label.",
                 "name": "setTitle",
                 "parameters": [
@@ -285,17 +293,6 @@
                             }
                         },
                         "type": "object"
-                    },
-                    {
-                        "annotations": [
-                            {
-                                "version_added": "64"
-                            }
-                        ],
-                        "name": "callback",
-                        "optional": true,
-                        "parameters": [],
-                        "type": "function"
                     }
                 ],
                 "type": "function"
@@ -380,7 +377,7 @@
                         "version_added": "85"
                     }
                 ],
-                "async": "callback",
+                "async": true,
                 "description": "Sets the label of the composeAction button. Can be used to set different values for the tooltip (defined by the title) and the label. Additionally, the label can be set to an empty string, not showing any label at all.",
                 "name": "setLabel",
                 "parameters": [
@@ -443,17 +440,6 @@
                             }
                         },
                         "type": "object"
-                    },
-                    {
-                        "annotations": [
-                            {
-                                "version_added": "85"
-                            }
-                        ],
-                        "name": "callback",
-                        "optional": true,
-                        "parameters": [],
-                        "type": "function"
                     }
                 ],
                 "type": "function"
@@ -555,7 +541,7 @@
                         "version_added": "64"
                     }
                 ],
-                "async": "callback",
+                "async": true,
                 "description": "Sets the icon for the composeAction button. Either the <var>path</var> or the <var>imageData</var> property must be specified.",
                 "name": "setIcon",
                 "parameters": [
@@ -629,17 +615,6 @@
                             }
                         },
                         "type": "object"
-                    },
-                    {
-                        "annotations": [
-                            {
-                                "version_added": "64"
-                            }
-                        ],
-                        "name": "callback",
-                        "optional": true,
-                        "parameters": [],
-                        "type": "function"
                     }
                 ],
                 "type": "function"
@@ -653,7 +628,7 @@
                         "version_added": "64"
                     }
                 ],
-                "async": "callback",
+                "async": true,
                 "description": "Sets the html document to be opened as a popup when the user clicks on the composeAction button.",
                 "name": "setPopup",
                 "parameters": [
@@ -716,17 +691,6 @@
                             }
                         },
                         "type": "object"
-                    },
-                    {
-                        "annotations": [
-                            {
-                                "version_added": "64"
-                            }
-                        ],
-                        "name": "callback",
-                        "optional": true,
-                        "parameters": [],
-                        "type": "function"
                     }
                 ],
                 "type": "function"
@@ -811,7 +775,7 @@
                         "version_added": "64"
                     }
                 ],
-                "async": "callback",
+                "async": true,
                 "description": "Sets the badge text for the composeAction button. The badge is displayed on top of the icon.",
                 "name": "setBadgeText",
                 "parameters": [
@@ -874,17 +838,6 @@
                             }
                         },
                         "type": "object"
-                    },
-                    {
-                        "annotations": [
-                            {
-                                "version_added": "64"
-                            }
-                        ],
-                        "name": "callback",
-                        "optional": true,
-                        "parameters": [],
-                        "type": "function"
                     }
                 ],
                 "type": "function"
@@ -1124,7 +1077,7 @@
                         "version_added": "64"
                     }
                 ],
-                "async": "callback",
+                "async": true,
                 "description": "Sets the background color for the badge.",
                 "name": "setBadgeBackgroundColor",
                 "parameters": [
@@ -1195,17 +1148,6 @@
                             }
                         },
                         "type": "object"
-                    },
-                    {
-                        "annotations": [
-                            {
-                                "version_added": "64"
-                            }
-                        ],
-                        "name": "callback",
-                        "optional": true,
-                        "parameters": [],
-                        "type": "function"
                     }
                 ],
                 "type": "function"
@@ -1290,7 +1232,7 @@
                         "version_added": "64"
                     }
                 ],
-                "async": "callback",
+                "async": true,
                 "description": "Enables the composeAction button for a specific tab (if a <var>tabId</var> is provided), or for all tabs which do not have a custom enable state. Once the enable state of a tab has been updated individually, all further changes to its state have to be done individually as well. By default, a composeAction button is enabled.",
                 "name": "enable",
                 "parameters": [
@@ -1305,17 +1247,6 @@
                         "name": "tabId",
                         "optional": true,
                         "type": "integer"
-                    },
-                    {
-                        "annotations": [
-                            {
-                                "version_added": "64"
-                            }
-                        ],
-                        "name": "callback",
-                        "optional": true,
-                        "parameters": [],
-                        "type": "function"
                     }
                 ],
                 "type": "function"
@@ -1329,7 +1260,7 @@
                         "version_added": "64"
                     }
                 ],
-                "async": "callback",
+                "async": true,
                 "description": "Disables the composeAction button for a specific tab (if a <var>tabId</var> is provided), or for all tabs which do not have a custom enable state. Once the enable state of a tab has been updated individually, all further changes to its state have to be done individually as well.",
                 "name": "disable",
                 "parameters": [
@@ -1344,17 +1275,6 @@
                         "name": "tabId",
                         "optional": true,
                         "type": "integer"
-                    },
-                    {
-                        "annotations": [
-                            {
-                                "version_added": "64"
-                            }
-                        ],
-                        "name": "callback",
-                        "optional": true,
-                        "parameters": [],
-                        "type": "function"
                     }
                 ],
                 "type": "function"

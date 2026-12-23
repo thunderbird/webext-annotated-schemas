@@ -1134,7 +1134,7 @@
                         "optional": true,
                         "patternProperties": {
                             "^[1-9]\\d*$": {
-                                "type": "string"
+                                "$ref": "ExtensionFileUrl"
                             }
                         },
                         "type": "object"
@@ -1210,6 +1210,17 @@
                     }
                 ],
                 "type": "function"
+            }
+        ],
+        "examples": [
+            {
+                "text": "Colors the toolbar icons of every newly opened compose window red, to tell compose windows apart from the main window. The theme of a window is dropped when the window is closed."
+            },
+            {
+                "code": "includes/theme/example.js"
+            },
+            {
+                "note": "The <permission>theme</permission> permission is required to call <code>update()</code>."
             }
         ],
         "functions": [

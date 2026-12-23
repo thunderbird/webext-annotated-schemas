@@ -6,6 +6,17 @@
             }
         ],
         "description": "The spaces API allows to manage built-in and custom spaces, and to add buttons for custom spaces to Thunderbird's spaces toolbar.",
+        "examples": [
+            {
+                "text": "Makes sure a space with its own button in the spaces toolbar exists, and opens it in a tab when the action button is clicked. Spaces are not persistent, so the space is created each time Thunderbird starts. <code>storage.session</code> is cleared on a restart but survives the suspension of the background page, and is used to tell the two apart."
+            },
+            {
+                "code": "includes/spaces/example.js"
+            },
+            {
+                "note": "The buttons of spaces and their <var>url</var> are managed by the add-on. Removing a space removes its button and closes all of its tabs."
+            }
+        ],
         "functions": [
             {
                 "annotations": [

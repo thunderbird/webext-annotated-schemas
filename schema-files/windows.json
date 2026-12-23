@@ -121,6 +121,17 @@
                 "type": "function"
             }
         ],
+        "examples": [
+            {
+                "text": "Opens a popup window over the right edge of the most recently focused window and closes it again as soon as another window gets the focus."
+            },
+            {
+                "code": "includes/windows/example.js"
+            },
+            {
+                "note": "The <permission>storage</permission> permission is required to use <var>storage.session</var>, which keeps data while the background page is suspended, but not over a restart of Thunderbird. Use <var>storage.local</var> for data which has to survive a restart."
+            }
+        ],
         "functions": [
             {
                 "annotations": [
@@ -723,7 +734,7 @@
                         "version_added": "62"
                     }
                 ],
-                "async": "callback",
+                "async": true,
                 "description": "Removes (closes) a window, and all the tabs inside it.",
                 "name": "remove",
                 "parameters": [
@@ -736,17 +747,6 @@
                         "minimum": -2,
                         "name": "windowId",
                         "type": "integer"
-                    },
-                    {
-                        "annotations": [
-                            {
-                                "version_added": "62"
-                            }
-                        ],
-                        "name": "callback",
-                        "optional": true,
-                        "parameters": [],
-                        "type": "function"
                     }
                 ],
                 "type": "function"

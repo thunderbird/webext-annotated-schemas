@@ -2,7 +2,7 @@
     {
         "annotations": [
             {
-                "version_added": "82"
+                "version_added": "164"
             }
         ],
         "applicationVersion": "164.0a1",
@@ -20,14 +20,14 @@
                             "messagesModify": {
                                 "annotations": [
                                     {
-                                        "version_added": "82"
+                                        "version_added": "164"
                                     }
                                 ]
                             },
                             "sensitiveDataUpload": {
                                 "annotations": [
                                     {
-                                        "version_added": "115"
+                                        "version_added": "164"
                                     }
                                 ]
                             }
@@ -42,57 +42,10 @@
                 },
                 "annotations": [
                     {
-                        "note": "The <var>run_at</var> option is not supported for compose scripts, because the compose editor does not load content in the same way as a regular web page."
+                        "api_documentation_url": "https://webextension-api.thunderbird.net/en/daily-mv3/messageDisplayScripts.html#messagedisplayscript"
                     },
                     {
-                        "api_documentation_url": "https://webextension-api.thunderbird.net/en/daily-mv3/manifest.html#composescript"
-                    },
-                    {
-                        "version_added": "151"
-                    }
-                ],
-                "description": "A script and/or CSS to inject into compose windows via the manifest.",
-                "id": "ComposeScript",
-                "properties": {
-                    "css": {
-                        "annotations": [
-                            {
-                                "version_added": "151"
-                            }
-                        ],
-                        "description": "The list of CSS files to inject.",
-                        "items": {
-                            "$ref": "ExtensionURL"
-                        },
-                        "optional": true,
-                        "type": "array"
-                    },
-                    "js": {
-                        "annotations": [
-                            {
-                                "version_added": "151"
-                            }
-                        ],
-                        "description": "The list of JavaScript files to inject.",
-                        "items": {
-                            "$ref": "ExtensionURL"
-                        },
-                        "optional": true,
-                        "type": "array"
-                    }
-                },
-                "type": "object"
-            },
-            {
-                "additionalProperties": {
-                    "$ref": "UnrecognizedProperty"
-                },
-                "annotations": [
-                    {
-                        "api_documentation_url": "https://webextension-api.thunderbird.net/en/daily-mv3/manifest.html#messagedisplayscript"
-                    },
-                    {
-                        "version_added": "151"
+                        "version_added": "164"
                     }
                 ],
                 "description": "A script and/or CSS to inject into message display pages via the manifest.",
@@ -101,7 +54,7 @@
                     "css": {
                         "annotations": [
                             {
-                                "version_added": "151"
+                                "version_added": "164"
                             }
                         ],
                         "description": "The list of CSS files to inject.",
@@ -114,7 +67,7 @@
                     "js": {
                         "annotations": [
                             {
-                                "version_added": "151"
+                                "version_added": "164"
                             }
                         ],
                         "description": "The list of JavaScript files to inject.",
@@ -127,7 +80,7 @@
                     "run_at": {
                         "annotations": [
                             {
-                                "version_added": "151"
+                                "version_added": "164"
                             }
                         ],
                         "default": "document_idle",
@@ -141,21 +94,21 @@
                             "document_end": {
                                 "annotations": [
                                     {
-                                        "version_added": "151"
+                                        "version_added": "164"
                                     }
                                 ]
                             },
                             "document_idle": {
                                 "annotations": [
                                     {
-                                        "version_added": "151"
+                                        "version_added": "164"
                                     }
                                 ]
                             },
                             "document_start": {
                                 "annotations": [
                                     {
-                                        "version_added": "151"
+                                        "version_added": "164"
                                     }
                                 ]
                             }
@@ -169,23 +122,10 @@
             {
                 "$extend": "WebExtensionManifest",
                 "properties": {
-                    "compose_scripts": {
-                        "annotations": [
-                            {
-                                "version_added": "151"
-                            }
-                        ],
-                        "description": "Scripts and CSS to inject into compose windows.",
-                        "items": {
-                            "$ref": "ComposeScript"
-                        },
-                        "optional": true,
-                        "type": "array"
-                    },
                     "message_display_scripts": {
                         "annotations": [
                             {
-                                "version_added": "151"
+                                "version_added": "164"
                             }
                         ],
                         "description": "Scripts and CSS to inject into message display pages.",
@@ -193,14 +133,14 @@
                             "$ref": "MessageDisplayScript"
                         },
                         "optional": true,
+                        "permissions": [
+                            "messagesModify"
+                        ],
                         "type": "array"
                     }
                 }
             }
         ]
-    },
-    {
-        "namespace": "composeScripts"
     },
     {
         "namespace": "messageDisplayScripts"

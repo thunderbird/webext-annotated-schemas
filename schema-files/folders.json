@@ -252,6 +252,14 @@
                 "type": "function"
             }
         ],
+        "examples": [
+            {
+                "text": "Calculates the number of unread messages in all folders of an account."
+            },
+            {
+                "code": "includes/folders/example.js"
+            }
+        ],
         "functions": [
             {
                 "annotations": [
@@ -883,6 +891,14 @@
                 ],
                 "async": "callback",
                 "description": "Moves the given source folder into the given destination folder. Throws if the destination already contains a folder with the name of the source folder.",
+                "examples": [
+                    {
+                        "text": "Moves a folder to the top level of its account. A moved folder gets a new id and its old id is no longer valid. Use the id of the returned folder from now on."
+                    },
+                    {
+                        "code": "includes/folders/move.js"
+                    }
+                ],
                 "name": "move",
                 "parameters": [
                     {
@@ -940,6 +956,14 @@
                 ],
                 "async": "callback",
                 "description": "Copies the given source folder into the given destination folder. Throws if the destination already contains a folder with the name of the source folder.",
+                "examples": [
+                    {
+                        "text": "Copies a folder into the Local Folders account, for example as a backup, and returns the copy. The source folder keeps its id, the copy gets a new one. The call throws if the destination already contains a folder with the name of the source folder."
+                    },
+                    {
+                        "code": "includes/folders/copy.js"
+                    }
+                ],
                 "name": "copy",
                 "parameters": [
                     {
@@ -1448,7 +1472,7 @@
                         "version_added": "121"
                     }
                 ],
-                "async": "callback",
+                "async": true,
                 "description": "Marks all messages in a folder as read.",
                 "name": "markAsRead",
                 "parameters": [
@@ -1460,17 +1484,6 @@
                             }
                         ],
                         "name": "folderId"
-                    },
-                    {
-                        "annotations": [
-                            {
-                                "version_added": "129"
-                            }
-                        ],
-                        "name": "callback",
-                        "optional": true,
-                        "parameters": [],
-                        "type": "function"
                     }
                 ],
                 "permissions": [
